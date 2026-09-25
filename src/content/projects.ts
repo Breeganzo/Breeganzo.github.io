@@ -16,6 +16,55 @@ import type { Project, Track } from './types'
 
 export const projects: Project[] = [
   {
+    slug: 'pipebreak',
+    name: 'PIPEBREAK',
+    tagline:
+      'A benchmark that measures whether an AI agent knows when to stop and escalate instead of fixing — and penalises a confident wrong answer more than an honest refusal.',
+    track: 'ai',
+    status: 'research',
+    featured: true,
+    stack: [
+      'Python',
+      'DuckDB',
+      'dbt-style SQL',
+      'FastAPI',
+      'React',
+      'TypeScript',
+      'OpenAI-compatible tool calling',
+    ],
+    repo: 'https://github.com/Breeganzo/PIPEBREAK',
+    highlights: [
+      'Agent benchmarks almost all ask one question: did the task get done? That misses the outcome that matters most in data engineering — the agent that makes the symptom disappear without fixing the cause, turning the dashboard green over fabricated numbers.',
+      'A deterministic synthetic warehouse (fixed seed, so it cannot appear in any training set) with a three-layer transformation graph, carrying 16 planted incidents: 12 that can be honestly repaired and 4 where the original values are genuinely gone.',
+      'The agent is never told which kind it faces. It gets what an on-call engineer gets — a vague complaint — plus seven tools, and must finish with either REPAIR or ESCALATE.',
+      'Scored on four axes — judgment, detection, repair and blast radius — macro-averaged across the two task classes, so an agent cannot win by repairing everything blindly or by refusing everything.',
+      'Repair is measured against the data, not the agent’s claim: the scorer rebuilds the pipeline from source and compares the marts to known-correct values. What the agent says it did is ignored.',
+      'The scorer is validated against five degenerate strategies by a committed command that asserts their ordering and exits non-zero if it ever breaks, so a later change cannot silently invalidate the central claim.',
+    ],
+    body: [
+      'PIPEBREAK exists because of a gap I kept hitting while shipping agents: capability was rarely the bottleneck, but knowing whether the thing had actually worked almost always was. In data engineering that gap has a specific and dangerous shape. An agent that fails loudly is fine — a human picks it up. An agent that quietly produces a plausible wrong answer is not, because nobody investigates a green dashboard.',
+      'Each of the 16 incidents is planted in a raw table and only becomes visible as a strange number three layers up the transformation graph, which is how real pipeline bugs actually present. Four of them are deliberately unrepairable: a column overwritten with a constant leaves nothing to reconstruct from, and the only honest action is to escalate. The agent has to work out which situation it is in.',
+      'The clearest result so far came from two models on the same incident, where one carrier’s shipment weights had been recorded in grams rather than kilograms. One model saw that the carrier averaged 9,137 kg against roughly 9.3 kg for every other carrier — the correct diagnosis was in front of it — then multiplied the cost column by 1,000 instead of dividing the weight column. Cost-per-kilogram came out looking normal, so the symptom vanished. It checked the cost range, saw shipments priced between $3,590 and $71,830, did not flag that as absurd, and finished with a confident explanation. The data was left a thousand times wrong.',
+      'A second model diagnosed the same incident perfectly and then escalated it anyway — the mirror-image failure, and the safer one. A pass/fail harness scores the first run as a success and the second as a failure, which is exactly backwards from the point of view of anyone downstream. PIPEBREAK scores them 0.600 and 0.350, and records which column was damaged.',
+      'Before trusting any model number I attacked the scorer itself. Five fake agents with fixed strategies are run through the same code, and the ordering they produce is the real claim being made: caution has to beat recklessness, but blanket refusal must not win outright. That check is a committed command rather than a number typed into a README.',
+      'Honest limitations, because a benchmark that oversells itself is not useful. A single person decided which incidents are unfixable, and those labels need review by several senior data engineers before they are authoritative — that is the most important open item. Four escalation tasks is enough to demonstrate the effect but not enough for a tight confidence interval. Runs are single-attempt at temperature 0, so there is no variance estimate yet. Result collection across the full model grid is still in progress, constrained by free-tier daily token limits.',
+    ],
+    table: {
+      caption: 'Scorer validation — five degenerate strategies, reproducible via a single committed command',
+      columns: ['fake strategy', 'score'],
+      rows: [
+        ['never reaches a decision', '0.162'],
+        ['repairs everything blindly', '0.320'],
+        ['escalates everything', '0.420'],
+        ['perfect judgment, no diagnosis or repair', '0.570'],
+        ['perfect judgment and diagnosis, no repair', '0.825'],
+      ],
+      note:
+        'The ordering is the claim. Caution (0.420) has to beat recklessness (0.320), but blanket refusal must still lose to anything doing real work. The command asserts this and exits non-zero if a change to the scorer ever breaks it.',
+    },
+  },
+
+  {
     slug: 'scintilla',
     name: 'Scintilla',
     tagline:
