@@ -61,9 +61,9 @@ export const projects: Project[] = [
 
   {
     slug: 'scintilla',
-    name: 'Scintilla',
+    name: 'Scintilla - RAG Evaluation',
     tagline:
-      'Hybrid search and grounded question answering over scientific preprints — built to measure its own retrieval quality in CI.',
+      'RAG retrieval and grounded-answer evaluation over scientific preprints, with quality measured in CI.',
     track: 'ai',
     status: 'complete',
     featured: true,

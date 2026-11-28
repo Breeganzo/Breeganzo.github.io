@@ -20,6 +20,7 @@ import { docs } from '../src/lib/ask/corpus.ts'
 const GOLDEN = [
   // Projects, by concept rather than name.
   ['hybrid search evaluation', 'project:scintilla'],
+  ['rag evaluation', 'project:scintilla'],
   ['does he measure retrieval quality', 'project:scintilla'],
   ['bm25 vs dense retrieval', 'project:scintilla'],
   ['patch window anomaly forecasting', 'project:multi-agent-operations'],

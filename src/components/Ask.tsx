@@ -16,11 +16,9 @@ import { kindLabels } from '../lib/ask/corpus'
  *
  * The retriever is scored in CI by `npm run eval:retrieval`.
  *
- * NON-MODAL ON PURPOSE. There is no backdrop and no scroll lock: the page keeps
- * scrolling behind the panel, so a visitor can hold a result on screen and keep
- * reading rather than having to dismiss it. That also keeps it clear of the
- * interruption patterns of sales chat widgets — it never opens itself, never
- * pulses, and never greets anyone.
+ * NON-MODAL ON PURPOSE. On desktop the panel docks to the right and the page
+ * reflows beside it; on smaller screens it floats above the page. It never
+ * opens itself, pulses, or greets anyone.
  */
 
 /** A magnifier over document lines — searching content, not chatting to a bot. */
@@ -106,6 +104,14 @@ export default function Ask() {
     if (open) inputRef.current?.focus()
   }, [open])
 
+  // A desktop dock should not obscure the page it helps a visitor search.
+  // CSS applies the reflow only at laptop widths; mobile keeps the compact
+  // floating panel because reserving a side rail would leave no reading width.
+  useEffect(() => {
+    document.documentElement.classList.toggle('ask-open', open)
+    return () => document.documentElement.classList.remove('ask-open')
+  }, [open])
+
   useEffect(() => setActive(0), [query])
 
   useEffect(() => {
@@ -135,7 +141,7 @@ export default function Ask() {
           ref={panelRef}
           role="dialog"
           aria-label="Search my work"
-          className="ask-in fixed right-4 bottom-20 z-50 flex max-h-[min(70vh,34rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-panel glass shadow-lift sm:right-6 sm:bottom-24 sm:w-[400px]"
+          className="ask-in fixed right-4 bottom-20 z-50 flex max-h-[min(70vh,34rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-panel glass shadow-lift sm:right-6 sm:bottom-24 sm:w-[400px] lg:top-0 lg:right-0 lg:bottom-0 lg:h-dvh lg:max-h-none lg:w-[420px] lg:rounded-none lg:border-y-0 lg:border-r-0"
         >
           <div className="flex shrink-0 items-center gap-2.5 border-b border-line px-4">
             <span className="shrink-0 text-faint">

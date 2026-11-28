@@ -131,7 +131,14 @@ body {
      blanket `transition: all` would drag every hover state to 300ms. */
   transition:
     background-color 0.3s var(--ease),
-    color 0.3s var(--ease);
+    color 0.3s var(--ease),
+    padding-right 0.2s var(--ease);
+}
+
+@media (min-width: 1024px) {
+  .ask-open body {
+    padding-right: 420px;
+  }
 }
 
 h1,
