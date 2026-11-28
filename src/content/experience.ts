@@ -5,7 +5,7 @@ import type { Role } from './types'
 export const roles: Role[] = [
   {
     company: 'Kyndryl',
-    title: 'AI Engineer / Data Scientist',
+    title: 'AI Engineer',
     location: 'Bangalore, India',
     start: 'Jan 2025',
     end: 'Present',

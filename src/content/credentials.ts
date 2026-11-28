@@ -24,6 +24,8 @@ export const degrees: Degree[] = [
 // (Solutions Architect, ML Specialty, Azure AI Engineer, Terraform Associate)
 // is deliberately dropped — it appears on neither current resume.
 export const certifications: Credential[] = [
+  { name: 'Claude Certified Developer - Foundations (CCDV-F)', issuer: 'Anthropic' },
+  { name: 'GitHub Copilot Certification (GH-300)', issuer: 'GitHub' },
   { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services' },
   { name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services' },
   { name: 'Microsoft Azure Fundamentals (AZ-900)', issuer: 'Microsoft' },

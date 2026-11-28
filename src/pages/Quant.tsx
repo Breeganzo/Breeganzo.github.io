@@ -1,5 +1,5 @@
 import { profile } from '../content/profile'
-import { byTrack } from '../content/projects'
+import { projects } from '../content/projects'
 import { skillGroups } from '../content/skills'
 import ProjectCard from '../components/ProjectCard'
 import { Card, SectionHeading, Tag } from '../components/ui'
@@ -13,7 +13,13 @@ export default function PersonalWork() {
   )
 
   const root = useReveal<HTMLDivElement>()
-  const personalProjects = byTrack('quant')
+  const personalProjectSlugs = new Set([
+    'alphaflow',
+    'entsoe-power-forecasting',
+    'credit-risk-scoring',
+    'ccdv-f-preparation',
+  ])
+  const personalProjects = projects.filter((project) => personalProjectSlugs.has(project.slug))
   const quantSkills = skillGroups.filter((g) => g.quant)
 
   return (

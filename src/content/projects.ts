@@ -313,6 +313,28 @@ export const projects: Project[] = [
   },
 
   {
+    slug: 'ccdv-f-preparation',
+    name: 'CCDV-F Practice Exam',
+    tagline:
+      'A browser-based certification practice system with blueprint-weighted exams, domain drills and transparent scoring.',
+    track: 'platform',
+    status: 'complete',
+    stack: ['JavaScript', 'HTML', 'CSS', 'GitHub Pages'],
+    repo: 'https://github.com/Breeganzo/CCDV-F-Preparation',
+    demo: 'https://breeganzo.github.io/CCDV-F-Preparation/',
+    highlights: [
+      'Provides 180 original questions across all eight published exam domains, weighted to the official blueprint.',
+      'Supports timed 53-question simulations, untimed practice, domain drills, missed-question review and keyboard navigation.',
+      'Runs entirely in the browser with local progress storage; committed validators check question schemas, coverage and answer-key bias.',
+    ],
+    body: [
+      'The application turns a static question bank into a repeatable study workflow. Exam simulations sample questions at the published domain weights, while domain drills and missed-question review make weak areas visible without requiring an account or backend.',
+      'Content quality is treated as an engineering constraint. A validation script checks IDs, answer indices, explanations and per-domain counts; a separate bias check measures answer-position balance and correct-versus-distractor length so formatting does not reveal the answer.',
+      'All questions are original and based on the public blueprint and official documentation. The project does not contain leaked exam items and is not affiliated with Anthropic or Pearson VUE.',
+    ],
+  },
+
+  {
     slug: 'french-on-the-fly',
     name: 'French on the Fly',
     tagline:

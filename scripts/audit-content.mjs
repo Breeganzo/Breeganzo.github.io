@@ -30,7 +30,6 @@ const FORBIDDEN = [
   { term: 'Kibana', why: 'retired short engagement' },
   { term: 'Prompt engineering', why: 'retired skills padding' },
   { term: 'Claude Code', why: 'retired tooling claim' },
-  { term: 'GitHub Copilot', why: 'retired tooling claim' },
 
   // Client identity — hospitality engagement.
   { term: 'Rubik', why: 'internal platform name, appears nowhere public' },

@@ -38,6 +38,7 @@ const GOLDEN = [
   ['aws landing zone', 'project:aws-landing-zone-agent'],
   ['language learning app', 'project:french-on-the-fly'],
   ['firebase marketplace', 'project:vault-q'],
+  ['certification practice exam', 'project:ccdv-f-preparation'],
 
   // Projects, by name.
   ['scintilla', 'project:scintilla'],
