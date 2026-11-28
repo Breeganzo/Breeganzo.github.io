@@ -2,16 +2,6 @@ import type { Award, Credential, Degree } from './types'
 
 export const degrees: Degree[] = [
   {
-    id: 'wqu-mfe',
-    institution: 'WorldQuant University',
-    qualification: 'MSc Financial Engineering',
-    detail: 'In progress, part-time alongside full-time work',
-    start: '2026',
-    end: 'Expected 2028',
-    note:
-      'Completed: Financial Markets. In progress: Financial Data. Remaining coursework includes Financial Econometrics, Derivative Pricing, Stochastic Modeling, Machine Learning in Finance, Deep Learning for Finance, and Portfolio Management and Risk Management.',
-  },
-  {
     id: 'qmul-msc-ai',
     institution: 'Queen Mary University of London',
     qualification: 'MSc Artificial Intelligence',
@@ -36,8 +26,6 @@ export const degrees: Degree[] = [
 export const certifications: Credential[] = [
   { name: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services' },
   { name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services' },
-  { name: 'AWS Certified Machine Learning Associate', issuer: 'Amazon Web Services', inProgress: true },
-  { name: 'Claude Certified Developer — Foundations', issuer: 'Anthropic', inProgress: true },
   { name: 'Microsoft Azure Fundamentals (AZ-900)', issuer: 'Microsoft' },
   { name: 'Neural Networks and Deep Learning', issuer: 'DeepLearning.AI' },
 ]

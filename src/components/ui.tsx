@@ -43,12 +43,12 @@ export function SectionHeading({
   return (
     <div className="mb-8">
       {eyebrow && (
-        <p className="mb-2.5 flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase text-accent">
+        <p className="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase text-accent">
           <span aria-hidden className="h-px w-6" style={{ background: 'var(--grad-accent)' }} />
           {eyebrow}
         </p>
       )}
-      <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-semibold text-balance sm:text-3xl">{title}</h2>
       {children && <div className="prose-body mt-3 max-w-2xl text-[15px]">{children}</div>}
     </div>
   )
@@ -100,9 +100,7 @@ export function DataTable({ table }: { table: NonNullable<Project['table']> }) {
 }
 
 /**
- * Glass card with a hover lift, a gradient top edge that wipes in, and a
- * pointer-tracked glare. `isolate` confines the glare's z-index:-1 to the
- * card so it stays above the card background and behind the content.
+ * Restrained content card with a subtle pointer highlight.
  */
 export function Card({
   children,
@@ -115,11 +113,11 @@ export function Card({
       {...rest}
       ref={ref}
       onPointerMove={onPointerMove}
-      className={`spotlight group relative isolate overflow-hidden rounded-card glass transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift ${className}`}
+      className={`spotlight group relative isolate overflow-hidden rounded-card glass transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-soft ${className}`}
     >
       <span
         aria-hidden
-        className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
+        className="absolute inset-y-0 left-0 w-[3px] origin-bottom scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
         style={{ background: 'var(--grad-accent)' }}
       />
       {children}
@@ -147,12 +145,12 @@ export type ButtonVariant = 'primary' | 'ghost' | 'quiet'
  */
 export function buttonProps(variant: ButtonVariant = 'ghost') {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-medium transition-[transform,box-shadow,background-color,color] duration-300 hover:-translate-y-0.5 active:translate-y-0'
+    'inline-flex items-center justify-center gap-2 rounded-card px-5 py-2.5 text-sm font-medium transition-[box-shadow,background-color,color] duration-200'
 
   if (variant === 'primary') {
     return {
-      className: `${base} text-on-accent shadow-float hover:shadow-lift`,
-      style: { background: 'var(--grad-accent)' } as CSSProperties,
+      className: `${base} text-on-accent shadow-soft hover:shadow-float`,
+      style: { background: 'var(--accent)' } as CSSProperties,
     }
   }
   if (variant === 'quiet') {
@@ -186,7 +184,7 @@ export function Badge({
 export function Stat({ value, label }: { value: ReactNode; label: string }) {
   return (
     <div className="text-center sm:text-left">
-      <div className="text-3xl font-bold tracking-tight tabular-nums gradient-text">{value}</div>
+      <div className="text-3xl font-bold tabular-nums text-accent">{value}</div>
       <div className="mt-0.5 text-[12.5px] text-muted">{label}</div>
     </div>
   )

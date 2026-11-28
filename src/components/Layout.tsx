@@ -3,12 +3,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Github, Linkedin, Mail, Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import Ask from './Ask'
-import Aurora from './Aurora'
 import { profile } from '../content/profile'
 
 const nav = [
   { to: '/projects', label: 'Projects' },
-  { to: '/quant', label: 'Quant Research' },
+  { to: '/personal-work', label: 'Personal Work' },
   { to: '/#experience', label: 'Experience' },
   { to: '/#contact', label: 'Contact' },
 ]
@@ -167,7 +166,6 @@ function Footer() {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <Aurora />
       <a
         href="#main"
         className="glass sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:rounded-pill focus:px-4 focus:py-2"

@@ -12,28 +12,19 @@ export const profile = {
   photo: { webp: '/profile.webp', jpg: '/profile.jpg', alt: 'Anthony Breeganzo Thomas' },
   /** Shown as a pill on the portrait. Set to null to hide it. */
   availability: 'Open to opportunities',
-  /**
-   * Two tracks, two documents. Both are scanned by `npm run audit:content`,
-   * so a PDF containing an excluded phrase fails the build rather than
-   * quietly contradicting the HTML.
-   *
-   * EMPTY ON PURPOSE. The current PDFs describe the Elastic ML client
-   * engagement, which `audit:content` forbids from anything public. They are
-   * staged (gitignored) at the repo root. To re-enable: re-export both without
-   * those bullets, drop them in `public/`, restore the entries below, and
-   * confirm `npm run audit:content` passes. The hero download row hides itself
-   * while this list is empty.
-   */
-  resumes: [] as { label: string; file: string }[],
+  /** Resume files are scanned by `npm run audit:content` before deployment. */
+  resumes: [
+    { label: 'AI Engineer Resume', file: '/Anthony_Breeganzo_Thomas_Resume.pdf' },
+  ] as { label: string; file: string }[],
   /** Hero. Kept short — the projects carry the argument. */
   headline: 'I build production generative-AI systems, and I measure whether they work.',
   summary: [
-    'AI Engineer at Kyndryl, shipping generative-AI and machine-learning systems for banking, legal and telecom clients. My work is mostly RAG pipeline design, multi-agent orchestration and the unglamorous evaluation harnesses that tell you whether either is actually working.',
-    'MSc Artificial Intelligence with Distinction from Queen Mary University of London, as a fully funded Commonwealth Scholar. Currently reading part-time for an MSc Financial Engineering at WorldQuant University alongside full-time work, which feeds a parallel track of quantitative research.',
+    'AI Engineer at Kyndryl, building production retrieval-augmented generation, multi-agent and machine-learning systems on AWS and Azure. I work across retrieval and agent design, Python services, PostgreSQL, containerized delivery and React interfaces.',
+    'Evaluation and monitoring are part of the build, not a final check. I hold an MSc Artificial Intelligence with Distinction from Queen Mary University of London and was a fully funded Commonwealth Scholar.',
   ],
-  /** Short, honest note used on the quant page. */
-  quantIntro: [
-    'A second track, run alongside the AI engineering work rather than instead of it. The two share a substrate — Python, statistics, disciplined pipelines, and a habit of validating out-of-sample before believing anything.',
-    'Everything here is built to be re-run by a reviewer: walk-forward validation rather than in-sample fitting, correction for multiple testing where many signals are screened, and published attribution so a result can be argued with.',
+  /** Independent projects and research outside client work. */
+  personalWorkIntro: [
+    'Independent projects are where I test ideas beyond client delivery: quantitative research, retrieval evaluation and product experiments built to be inspected and re-run.',
+    'Results are reported as they occur, including null findings. This work is personal research, not investment advice, client work or a claim of deployed trading performance.',
   ],
 } as const

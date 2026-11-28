@@ -1,36 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Award, ArrowRight, Download, GraduationCap, Github, Linkedin, Mail } from 'lucide-react'
 import { profile } from '../content/profile'
-import { featuredProjects, projects } from '../content/projects'
+import { featuredProjects } from '../content/projects'
 import { roles } from '../content/experience'
 import { skillGroups } from '../content/skills'
 import { awards, certifications, degrees } from '../content/credentials'
 import { CERTIFICATIONS_ANCHOR, degreeAnchor, roleAnchor, skillAnchor } from '../content/anchors'
 import ProjectCard from '../components/ProjectCard'
-import { Badge, Card, SectionHeading, Stat, Tag, buttonProps } from '../components/ui'
+import { Badge, Card, SectionHeading, Tag, buttonProps } from '../components/ui'
 import { usePageMeta } from '../lib/usePageMeta'
 import { reveal, useReveal } from '../lib/useReveal'
-import { useCountUp } from '../lib/useCountUp'
-
-/** First professional role, used to derive the years figure rather than
- *  hardcoding a number that silently goes stale. */
-const CAREER_START = Date.UTC(2022, 9, 1)
-const yearsExperience = Math.floor((Date.now() - CAREER_START) / (365.25 * 24 * 60 * 60 * 1000))
-
-function CountStat({ value, suffix = '', label }: { value: number; suffix?: string; label: string }) {
-  const { ref, value: shown } = useCountUp(value)
-  return (
-    <Stat
-      value={
-        <span ref={ref}>
-          {shown}
-          {suffix}
-        </span>
-      }
-      label={label}
-    />
-  )
-}
 
 export default function Home() {
   usePageMeta(
@@ -40,26 +19,25 @@ export default function Home() {
 
   const root = useReveal<HTMLDivElement>()
   const msc = degrees.find((d) => d.id === 'qmul-msc-ai')
-  const mfe = degrees.find((d) => d.id === 'wqu-mfe')
 
   return (
     <div ref={root}>
       {/* Hero */}
-      <section className="mx-auto max-w-5xl px-5 pt-12 pb-16 sm:pt-20">
+      <section className="mx-auto max-w-5xl px-5 pt-10 pb-8 sm:pt-16 lg:pb-14">
         <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr]">
           <div>
             <p
               {...reveal(0)}
-              className="mb-4 font-mono text-xs tracking-[0.14em] uppercase text-accent"
+              className="mb-4 font-mono text-xs uppercase text-accent"
             >
               {profile.title} · {profile.company} · {profile.location}
             </p>
             <h1
               {...reveal(1)}
-              className="text-3xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-[2.85rem]"
+              className="text-[2rem] leading-[1.1] font-semibold text-balance sm:text-[2.55rem]"
             >
-              I build production generative-AI systems, and I{' '}
-              <span className="gradient-text">measure whether they work</span>.
+              Production AI systems, from retrieval to{' '}
+              <span className="text-accent">reliable operation</span>.
             </h1>
             <div {...reveal(2)} className="prose-body mt-6 max-w-2xl space-y-4 text-[15px]">
               {profile.summary.map((p) => (
@@ -71,8 +49,8 @@ export default function Home() {
               <Link to="/projects" {...buttonProps('primary')}>
                 See the work <ArrowRight size={15} aria-hidden />
               </Link>
-              <Link to="/quant" {...buttonProps('ghost')}>
-                Quantitative research
+              <Link to="/personal-work" {...buttonProps('ghost')}>
+                Personal work
               </Link>
             </div>
 
@@ -97,7 +75,7 @@ export default function Home() {
             )}
           </div>
 
-          <div {...reveal(2)} className="mx-auto w-full max-w-xs lg:max-w-none">
+          <div {...reveal(2)} className="mx-auto hidden w-full max-w-xs lg:block lg:max-w-none">
             <div className="relative">
               <picture>
                 <source srcSet={profile.photo.webp} type="image/webp" />
@@ -111,7 +89,7 @@ export default function Home() {
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  className="aspect-square w-full rounded-panel border border-line object-cover shadow-lift"
+                  className="aspect-square w-full rounded-panel border border-line object-cover shadow-float"
                 />
               </picture>
               {profile.availability && (
@@ -134,13 +112,6 @@ export default function Home() {
                   subtitle={msc.institution}
                 />
               )}
-              {mfe && (
-                <Badge
-                  icon={<GraduationCap size={17} />}
-                  title={mfe.qualification}
-                  subtitle={`${mfe.institution} · ${mfe.start}–${mfe.end}`}
-                />
-              )}
               <Badge
                 icon={<Award size={17} />}
                 title="Commonwealth Scholar"
@@ -148,15 +119,6 @@ export default function Home() {
               />
             </div>
           </div>
-        </div>
-
-        <div
-          {...reveal(5)}
-          className="glass-panel mt-14 grid grid-cols-1 gap-8 px-7 py-7 sm:grid-cols-3"
-        >
-          <CountStat value={yearsExperience} suffix="+" label="Years in industry" />
-          <CountStat value={certifications.length} label="Certifications" />
-          <CountStat value={projects.length} label="Projects documented" />
         </div>
       </section>
 

@@ -5,13 +5,8 @@ import type { Project, Track } from './types'
 // confirmed first-hand account. If a claim cannot be supported, it is removed
 // rather than softened.
 //
-// CONFIDENTIALITY — the hospitality engagement (multi-agent-operations):
-//   • Client is "a global hospitality client". No name, no country, no country
-//     count, no size figures.
-//   • Describe the MCP *mechanism*, never the payload. Do not write
-//     "financial", "profit", "asset management", "BI" or "investment".
-//   • Do NOT claim A2A / Agent2Agent / agent cards — unverified.
-//   • Own contribution only: 15 agents, not the platform or the other ~45.
+// Client engagements use sector-neutral descriptions, architecture-level
+// detail only, and no repository link.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const projects: Project[] = [
@@ -118,25 +113,24 @@ export const projects: Project[] = [
 
   {
     slug: 'multi-agent-operations',
-    name: 'Multi-Agent Operations Platform',
+    name: 'AI-Assisted Patching Platform',
     tagline:
-      'Fifteen production agents inside a ~60-agent operations platform for a global hospitality client, built on Google ADK.',
+      'Infrastructure anomaly forecasting, staged patch execution and SOP-grounded assistance in one operational workflow.',
     track: 'ai',
     status: 'production',
     featured: true,
-    stack: ['Python', 'Google ADK', 'Vertex AI', 'MCP', 'Claude Haiku', 'Claude Sonnet'],
+    stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'RAG', 'Docker'],
     noRepoReason: 'Client engagement — code is not public.',
     highlights: [
-      'Built 15 of approximately 60 agents across three operational domains: maintenance, food and beverage, and housekeeping. In production with real users.',
-      'Hierarchical delegation: an orchestrator receives a request and routes it to the domain specialist best able to serve it, rather than a human choosing which agent to talk to.',
-      'Agents expose a machine-readable description of their own capabilities, so the orchestrator routes on declared capability instead of a hard-coded branch chain — a new agent can be added without modifying the orchestrator.',
-      'MCP provides a standardised tool and resource layer over internal systems, exposing operational data refreshed daily.',
-      'Cost-aware model tiering: Claude Haiku serves routine and automated responses, escalating to Claude Sonnet for substantive questions. Opus was deliberately excluded as unnecessary for a retrieval-grounded assistant.',
+      'Modelled 22 weeks of five-minute infrastructure KPI data with PCA and STL decomposition to identify correlated shifts and seasonality.',
+      'Forecast patch-window risk 2.5 to 3 hours ahead so the operations team can intervene before execution begins.',
+      'React and FastAPI dashboard organizes campaigns, waves and hosts through service stop, pre-check, patch, reboot and restart stages.',
+      'Page-aware analytics and SOP-grounded RAG assistants explain the active view and group hosts that follow matching procedures.',
+      'Frontend and backend ship as separate two-stage Docker images, leaving build toolchains outside the runtime images.',
     ],
     body: [
-      'The interaction surface is a retrieval-grounded assistant. A request arrives at an orchestrator, which decides which domain specialist should handle it and delegates. Because each agent advertises what it can do, routing is a lookup over declared capability rather than a hard-coded branch chain — which is the property that makes roughly sixty agents maintainable by separate domain teams.',
-      'The model choice is the decision I would defend hardest. A retrieval-grounded assistant spends most of its time on routine lookups where a small fast model is indistinguishable from a large one, so Haiku handles those and Sonnet is reserved for questions that need real reasoning. Opus was considered and rejected: for grounded question answering over a known corpus, the additional capability had nowhere to go, and it would have multiplied per-request cost for no measurable gain.',
-      'Scope note, because it matters for honesty: my contribution was the agentic engineering. I did not build the data platform, the portal, or the analytics layer, and I did not build the other agents in the platform.',
+      'The workflow combines prediction and execution. Statistical models establish whether the estate is moving away from its normal seasonal and correlated behavior before a patch window starts; the dashboard then carries each approved host through an explicit sequence of operational stages.',
+      'Retrieval is tied to the operator’s context. One assistant explains the page currently open, while another grounds campaign and wave construction in the relevant SOPs. The public description stops at architecture and workflow because the implementation and operating data belong to the client.',
     ],
   },
 
@@ -215,17 +209,17 @@ export const projects: Project[] = [
     slug: 'data-quality-agent',
     name: 'LangGraph Data Quality Agent',
     tagline:
-      'A twelve-node agent pipeline that took an enterprise reference data warehouse from 51% to 100% automated quality.',
+      'A twelve-node agent pipeline that raised source-data quality from 53% to 94% automatically, with reviewed fixes completing the remainder.',
     track: 'ai',
     status: 'production',
     featured: true,
-    stack: ['LangGraph', 'dbt', 'DuckDB', 'Python', 'SQL'],
+    stack: ['LangGraph', 'FastAPI', 'PostgreSQL', 'Python', 'SQL', 'React'],
     noRepoReason: 'Client engagement — code is not public.',
     highlights: [
-      'Co-developed a 12-node LangGraph-orchestrated pipeline validating 54 rules across six quality dimensions on a reference data warehouse for an Indian telecom operator.',
+      'Co-developed a 12-node LangGraph pipeline validating 54 rules across six weighted quality dimensions.',
       'LLM-driven data healing with quarantine logic, so records that cannot be confidently repaired are isolated rather than silently altered.',
-      'Raised the automated quality score from 51% to 100%.',
-      'dbt and DuckDB underneath, keeping transformations version-controlled and testable rather than ad hoc.',
+      'Raised the automated quality score from 53% to 94%, with reviewers approving the remaining fixes to reach 100%.',
+      'FastAPI, PostgreSQL and a React review dashboard keep each rule result and decision traceable.',
     ],
     body: [
       'The interesting constraint in agentic data quality is knowing when not to act. An LLM asked to repair a malformed record will almost always produce something plausible, which is precisely the failure mode — a confidently wrong repair is worse than a rejected one. The quarantine path exists so that low-confidence cases stop and wait for a human instead of entering the warehouse looking clean.',
@@ -262,7 +256,7 @@ export const projects: Project[] = [
     track: 'ai',
     status: 'complete',
     stack: ['Python', 'LangGraph', 'Groq', 'Streamlit', 'FHIR R4'],
-    repo: 'https://github.com/Breeganzo/RMD_Agent_Demo',
+    noRepoReason: 'Research collaboration prototype — code remains private.',
     // No `demo` link: rmd-health.streamlit.app now 303-redirects to a Streamlit
     // login page, so a visitor would hit an auth wall rather than the app.
     // Restore `demo` once it is publicly reachable again.
@@ -286,7 +280,7 @@ export const projects: Project[] = [
     track: 'platform',
     status: 'in-development',
     stack: ['Python', 'FastAPI', 'AWS', 'Docker'],
-    repo: 'https://github.com/Breeganzo/Self-healing-infrastructure-monitor',
+    noRepoReason: 'In-development personal project — repository remains private.',
     highlights: [
       'Detects and automatically resolves recurring infrastructure conditions — disk exhaustion, stopped instances, downed services — before they become downtime.',
       'FastAPI service with auto-generated documentation, built in explicit phases with a stated goal per phase.',
@@ -306,7 +300,7 @@ export const projects: Project[] = [
     track: 'platform',
     status: 'complete',
     stack: ['Python', 'Streamlit', 'AWS', 'Generative AI'],
-    repo: 'https://github.com/Breeganzo/AWS_LZ_AGENT',
+    noRepoReason: 'Architecture case study — repository remains private.',
     highlights: [
       'Generates enterprise AWS landing-zone recommendations tailored to stated business, compliance and security requirements.',
       'Produces architecture diagrams and written documentation alongside the recommendation, which is the part that makes it usable in a real consulting conversation.',
@@ -358,7 +352,7 @@ export const projects: Project[] = [
     track: 'platform',
     status: 'complete',
     stack: ['React', 'Firebase', 'Firestore', 'CSS Modules'],
-    repo: 'https://github.com/Breeganzo/Vault_Q',
+    noRepoReason: 'Product case study — repository remains private.',
     highlights: [
       'Topic marketplace where a purchased research topic is locked and becomes unavailable to others.',
       'UPI payments via QR code and deep link, avoiding payment-gateway fees entirely.',

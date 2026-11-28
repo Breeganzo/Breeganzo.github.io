@@ -1,9 +1,6 @@
 import type { Role } from './types'
 
-// Bullets are drawn from the two current resumes only.
-// Deliberately excluded: the four unverifiable platform-era metrics from the
-// previous site (35% cost reduction, 50+ applications migrated, 40% ticket
-// reduction, 15% accuracy improvement), and the Elastic ML observability work.
+// Public bullets match the verified two-page resume and use no client names.
 
 export const roles: Role[] = [
   {
@@ -13,14 +10,13 @@ export const roles: Role[] = [
     start: 'Jan 2025',
     end: 'Present',
     bullets: [
-      'Built 15 agents within a ~60-agent production operations platform for a global hospitality client, using Google ADK and Vertex AI with MCP as the tool and resource layer.',
-      'Architected an NDA generation and contract-redlining platform on AWS Bedrock multi-agent orchestration, enabling automated drafting, clause amendments and version tracking with LLM-based quality assurance.',
-      'Delivered a RAG pipeline for a banking client using FAISS vector similarity search over sensitive financial documents, under strict data-handling protocols, with a Streamlit frontend for business users.',
-      'Developed a RAG question-answering chatbot on Cloudera with user-specific session memory and privacy-compliant data isolation, integrated into a React frontend.',
-      'Co-developed a LangGraph-orchestrated data quality agent — 12-node pipeline, dbt and DuckDB — validating 54 rules across six quality dimensions, raising the automated quality score from 51% to 100%.',
-      'Built statistical anomaly-detection models for IT infrastructure monitoring using PCA, STL decomposition and EWMA, and presented findings to senior stakeholders through Power BI dashboards.',
-      'Deployed cloud-native AI services on AWS (Docker/ECS, Lambda, S3) with CloudWatch monitoring and Terraform-managed multi-environment provisioning.',
-      'Mentored junior engineers through knowledge-transfer sessions and translated data-quality and model findings into remediation plans for client engineering teams.',
+      'Developed anomaly-detection models over 22 weeks of five-minute infrastructure KPI data, using PCA and STL decomposition to identify correlated shifts and seasonality, then forecast risk 2.5 to 3 hours before patch windows.',
+      'Built a React and FastAPI patching dashboard for campaigns, waves and hosts, packaging the frontend and backend as separate two-stage Docker images.',
+      'Created page-aware analytics and SOP-grounded RAG assistants that explain the active patching view and group hosts with matching procedures into consistent campaign waves.',
+      'Built a sequential multi-party NDA drafting and redlining workflow on AWS Bedrock, using guardrails and PII controls before drafts move to the next signer; deployed on EC2 with source documents in S3.',
+      'Built the rule engine and React review dashboard for a 12-node LangGraph and LLM-agent data-quality pipeline, using FastAPI and PostgreSQL as one of four core contributors.',
+      'Raised source-data quality from 53% to 94% automatically across 54 SQL tests and six weighted dimensions, with reviewers approving the remaining fixes to reach 100%.',
+      'Presented the data-quality solution and architecture to technical and non-technical stakeholders at two European organizations, translating evaluation results into implementation decisions.',
     ],
   },
   {
@@ -31,7 +27,7 @@ export const roles: Role[] = [
     end: 'Mar 2024',
     bullets: [
       'Designed a RAG-based knowledge retrieval system using LangChain and FAISS, enabling natural-language querying of course content for an AI education platform.',
-      'Built prototypes for automated content generation and prompt-optimisation workflows.',
+      'Built prototypes for automated content generation and evaluated their outputs with the product team.',
     ],
   },
   {

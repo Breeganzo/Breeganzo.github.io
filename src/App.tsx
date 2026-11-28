@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
-import Quant from './pages/Quant'
+import PersonalWork from './pages/Quant'
 import NotFound from './pages/NotFound'
 
 /**
@@ -69,7 +69,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/quant" element={<Quant />} />
+        <Route path="/personal-work" element={<PersonalWork />} />
+        <Route path="/quant" element={<Navigate to="/personal-work" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>

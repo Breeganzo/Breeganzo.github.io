@@ -19,6 +19,19 @@ const FORBIDDEN = [
   { term: '91 independent', why: 'excluded Elastic ML bullet' },
   { term: 'Elastic ML', why: 'excluded project' },
 
+  // Retired education and claims.
+  { term: 'WorldQuant University', why: 'discontinued programme' },
+  { term: 'MSc Financial Engineering', why: 'discontinued programme' },
+  { term: 'Google ADK', why: 'removed unsupported claim' },
+  { term: 'Google Agent Development Kit', why: 'removed unsupported claim' },
+  { term: 'Fifteen production agents', why: 'removed unsupported claim' },
+  { term: '15 agents', why: 'removed unsupported claim' },
+  { term: '51% to 100%', why: 'superseded data-quality measurement' },
+  { term: 'Kibana', why: 'retired short engagement' },
+  { term: 'Prompt engineering', why: 'retired skills padding' },
+  { term: 'Claude Code', why: 'retired tooling claim' },
+  { term: 'GitHub Copilot', why: 'retired tooling claim' },
+
   // Client identity — hospitality engagement.
   { term: 'Rubik', why: 'internal platform name, appears nowhere public' },
   { term: 'Frasers', why: 'client name' },
@@ -106,6 +119,35 @@ function pdfText(file) {
 const failures = []
 const scanned = []
 const target = existsSync('dist') ? 'dist' : 'src'
+const resume = 'public/Anthony_Breeganzo_Thomas_Resume.pdf'
+
+if (!existsSync(resume)) {
+  failures.push({ file: resume, term: '(missing)', why: 'canonical resume is required' })
+} else {
+  const size = statSync(resume).size
+  if (size > 2 * 1024 * 1024) {
+    failures.push({ file: resume, term: `${size} bytes`, why: 'resume exceeds the 2 MB limit' })
+  }
+
+  const text = pdfText(resume)
+  if (text !== null) {
+    for (const expected of ['ANTHONY BREEGANZO THOMAS', 'anthonybreeganzo02@gmail.com']) {
+      if (!text.toLowerCase().includes(expected.toLowerCase())) {
+        failures.push({ file: resume, term: expected, why: 'required resume identity text is absent' })
+      }
+    }
+  }
+
+  try {
+    const info = execFileSync('pdfinfo', [resume], { encoding: 'utf8' })
+    const pages = Number(info.match(/^Pages:\s+(\d+)/m)?.[1] ?? 0)
+    if (pages !== 2) {
+      failures.push({ file: resume, term: `${pages} page(s)`, why: 'canonical resume must be two pages' })
+    }
+  } catch {
+    failures.push({ file: resume, term: '(unreadable)', why: 'pdfinfo unavailable — cannot verify page count' })
+  }
+}
 
 for (const file of [...walk(target), ...walk('public'), ...(existsSync('index.html') ? ['index.html'] : [])]) {
   const ext = extname(file).toLowerCase()
