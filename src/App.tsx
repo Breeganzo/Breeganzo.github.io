@@ -5,7 +5,25 @@ import Home from './pages/Home'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import PersonalWork from './pages/Quant'
+import Experience from './pages/Experience'
+import Skills from './pages/Skills'
+import Background from './pages/Background'
+import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+
+function HomeRoute() {
+  const { hash } = useLocation()
+  const target = hash.startsWith('#role-') || hash === '#experience'
+    ? '/experience'
+    : hash.startsWith('#skills-') || hash === '#skills'
+      ? '/skills'
+      : hash.startsWith('#edu-') || hash === '#certifications' || hash === '#background'
+        ? '/background'
+        : hash === '#contact'
+          ? '/contact'
+          : null
+  return target ? <Navigate to={`${target}${hash}`} replace /> : <Home />
+}
 
 /**
  * Layout position of an element relative to the document.
@@ -66,10 +84,14 @@ export default function App() {
     <Layout>
       <ScrollManager />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/personal-work" element={<PersonalWork />} />
+        <Route path="/experience" element={<Experience />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/background" element={<Background />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/quant" element={<Navigate to="/personal-work" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

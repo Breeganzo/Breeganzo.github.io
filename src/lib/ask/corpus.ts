@@ -83,7 +83,7 @@ export const docs: Doc[] = [
     title: `${r.title} — ${r.company}`,
     meta: `${r.start} – ${r.end} · ${r.location}`,
     snippet: r.bullets[0],
-    href: `/#${roleAnchor(r.company, r.start)}`,
+    href: `/experience#${roleAnchor(r.company, r.start)}`,
     // "Present" is how the role renders, but "current job" is how a visitor
     // asks for it, and no amount of query rewriting bridges a word the
     // document simply does not contain. The fact is already true of the data;
@@ -105,7 +105,7 @@ export const docs: Doc[] = [
     title: d.qualification,
     meta: `${d.institution} · ${d.start} – ${d.end}`,
     snippet: [d.detail, d.note].filter(Boolean).join('. ') || d.institution,
-    href: `/#${degreeAnchor(d.id)}`,
+    href: `/background#${degreeAnchor(d.id)}`,
     text: [d.institution, d.qualification, d.detail ?? '', d.note ?? '', 'education degree university study'].join(' '),
   })),
 
@@ -117,7 +117,7 @@ export const docs: Doc[] = [
     snippet: certifications
       .map((c) => `${c.name}${c.inProgress ? ' (in progress)' : ''}`)
       .join(' · '),
-    href: `/#${CERTIFICATIONS_ANCHOR}`,
+    href: `/background#${CERTIFICATIONS_ANCHOR}`,
     text: ['certification certified credential', ...certifications.map((c) => `${c.name} ${c.issuer}`)].join(' '),
   },
 
@@ -127,7 +127,7 @@ export const docs: Doc[] = [
     title: g.name,
     meta: `${g.items.length} skills`,
     snippet: g.items.join(' · '),
-    href: `/#${skillAnchor(g.name)}`,
+    href: `/skills#${skillAnchor(g.name)}`,
     text: [g.name, g.items.join(' '), 'skill technology tool'].join(' '),
   })),
 

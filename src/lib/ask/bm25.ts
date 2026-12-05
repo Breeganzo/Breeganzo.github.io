@@ -84,6 +84,7 @@ const ALIASES: Record<string, string[]> = {
   k8s: ['kubernetes', 'container'],
   job: ['role', 'work', 'experience', 'employment'],
   jobs: ['role', 'work', 'experience', 'employment'],
+  current: ['present', 'role', 'experience', 'employment'],
   works: ['work', 'role'],
   worked: ['work', 'role'],
   study: ['education', 'degree', 'university'],

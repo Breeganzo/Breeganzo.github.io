@@ -8,8 +8,10 @@ import { profile } from '../content/profile'
 const nav = [
   { to: '/projects', label: 'Projects' },
   { to: '/personal-work', label: 'Personal Work' },
-  { to: '/#experience', label: 'Experience' },
-  { to: '/#contact', label: 'Contact' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/skills', label: 'Skills' },
+  { to: '/background', label: 'Background' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 function NavItems({ onNavigate, stacked = false }: { onNavigate?: () => void; stacked?: boolean }) {
@@ -86,7 +88,7 @@ function Nav() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             <NavItems />
           </nav>
 
@@ -98,7 +100,7 @@ function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="glass grid size-9 place-items-center rounded-pill text-muted sm:hidden"
+            className="glass grid size-9 place-items-center rounded-pill text-muted lg:hidden"
           >
             {open ? <X size={16} aria-hidden /> : <Menu size={16} aria-hidden />}
           </button>
@@ -109,7 +111,7 @@ function Nav() {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="border-t border-line bg-canvas sm:hidden"
+          className="border-t border-line bg-canvas lg:hidden"
           // Opaque, not translucent — the header's backdrop-blur would otherwise
           // let page content show through behind the links.
         >

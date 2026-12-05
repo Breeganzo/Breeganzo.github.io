@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom'
-import { Award, ArrowRight, Download, GraduationCap, Github, Linkedin, Mail } from 'lucide-react'
+import { Award, ArrowRight, Download, GraduationCap } from 'lucide-react'
 import { profile } from '../content/profile'
 import { featuredProjects } from '../content/projects'
-import { roles } from '../content/experience'
-import { skillGroups } from '../content/skills'
-import { awards, certifications, degrees } from '../content/credentials'
-import { CERTIFICATIONS_ANCHOR, degreeAnchor, roleAnchor, skillAnchor } from '../content/anchors'
+import { degrees } from '../content/credentials'
 import ProjectCard from '../components/ProjectCard'
-import { Badge, Card, SectionHeading, Tag, buttonProps } from '../components/ui'
+import { Badge, SectionHeading, buttonProps } from '../components/ui'
 import { usePageMeta } from '../lib/usePageMeta'
 import { reveal, useReveal } from '../lib/useReveal'
 
@@ -145,150 +142,6 @@ export default function Home() {
         >
           All projects <ArrowRight size={14} aria-hidden />
         </Link>
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="mx-auto max-w-5xl px-5 py-14">
-        <div {...reveal(0)}>
-          <SectionHeading eyebrow="Experience" title="Where I've worked" />
-        </div>
-        {/* Timeline rail. The rail is decorative, so the markers are
-            aria-hidden and the list stays a plain sequence for screen readers. */}
-        <div className="space-y-8 border-l border-line pl-6 sm:pl-8">
-          {roles.map((role, i) => (
-            <Card
-              key={`${role.company}-${role.start}`}
-              id={roleAnchor(role.company, role.start)}
-              {...reveal(i)}
-              className="p-6"
-            >
-              <span
-                aria-hidden
-                className="absolute top-8 -left-[calc(1.5rem+5px)] size-2.5 rounded-full sm:-left-[calc(2rem+5px)]"
-                style={{ background: 'var(--grad-accent)' }}
-              />
-              <div className="mb-3 flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-[15px] font-semibold">{role.title}</h3>
-                <span className="text-[15px] text-accent">{role.company}</span>
-                <span className="ml-auto font-mono text-xs whitespace-nowrap text-faint">
-                  {role.start} — {role.end}
-                </span>
-              </div>
-              <p className="mb-3 text-xs text-faint">{role.location}</p>
-              <ul className="space-y-2">
-                {role.bullets.map((b) => (
-                  <li key={b.slice(0, 30)} className="flex gap-2.5 text-[14px] leading-relaxed text-muted">
-                    <span
-                      aria-hidden
-                      className="mt-2 size-1 shrink-0 rounded-full bg-line-strong"
-                    />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="mx-auto max-w-5xl px-5 py-14">
-        <div {...reveal(0)}>
-          <SectionHeading eyebrow="Skills" title="What I work with">
-            <p>Grouped by domain, without self-assigned proficiency levels.</p>
-          </SectionHeading>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {skillGroups.map((g, i) => (
-            <Card key={g.name} id={skillAnchor(g.name)} {...reveal(i)} className="p-5">
-              <h3 className="mb-3 text-[13px] font-semibold">{g.name}</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {g.items.map((item) => (
-                  <Tag key={item}>{item}</Tag>
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Education, awards, certifications */}
-      <section id="background" className="mx-auto max-w-5xl px-5 py-14">
-        <div {...reveal(0)}>
-          <SectionHeading eyebrow="Background" title="Education & recognition" />
-        </div>
-
-        <div className="space-y-4">
-          {degrees.map((d, i) => (
-            <Card key={d.institution} id={degreeAnchor(d.id)} {...reveal(i)} className="p-6">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-[15px] font-semibold">{d.qualification}</h3>
-                {d.detail && <span className="text-[13px] text-accent">{d.detail}</span>}
-                <span className="ml-auto font-mono text-xs whitespace-nowrap text-faint">
-                  {d.start} — {d.end}
-                </span>
-              </div>
-              <p className="mt-1 text-[14px] text-muted">{d.institution}</p>
-              {d.note && <p className="mt-1.5 text-[13px] leading-relaxed text-faint">{d.note}</p>}
-            </Card>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <Card {...reveal(0)} className="p-6">
-            <h3 className="mb-3 text-[13px] font-semibold">Awards</h3>
-            <ul className="space-y-3">
-              {awards.map((a) => (
-                <li key={a.name}>
-                  <p className="text-[14px] font-medium">{a.name}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{a.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </Card>
-          <Card id={CERTIFICATIONS_ANCHOR} {...reveal(1)} className="p-6">
-            <h3 className="mb-3 text-[13px] font-semibold">Certifications</h3>
-            <ul className="space-y-2">
-              {certifications.map((c) => (
-                <li key={c.name} className="text-[14px] text-muted">
-                  {c.name}
-                  {c.inProgress && (
-                    <span className="ml-1.5 font-mono text-[11px] text-faint">in progress</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="mx-auto max-w-5xl px-5 py-14">
-        <div {...reveal(0)} className="glass-panel px-7 py-10 text-center">
-          <p className="mb-2.5 font-mono text-xs tracking-[0.14em] uppercase text-accent">Contact</p>
-          <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-            Let's talk about the work
-          </h2>
-          <p className="prose-body mx-auto mt-3 max-w-lg text-[15px]">
-            Email is the most reliable route. I'm also on LinkedIn and GitHub.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={`mailto:${profile.email}`} {...buttonProps('primary')}>
-              <Mail size={15} aria-hidden /> {profile.email}
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              {...buttonProps('ghost')}
-            >
-              <Linkedin size={15} aria-hidden /> LinkedIn
-            </a>
-            <a href={profile.links.github} target="_blank" rel="noreferrer" {...buttonProps('ghost')}>
-              <Github size={15} aria-hidden /> GitHub
-            </a>
-          </div>
-        </div>
       </section>
     </div>
   )
