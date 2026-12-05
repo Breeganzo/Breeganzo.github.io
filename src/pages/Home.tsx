@@ -124,7 +124,7 @@ export default function Home() {
         <div {...reveal(0)}>
           <SectionHeading eyebrow="Selected work" title="Featured projects">
             <p>
-              Six projects that carry the argument. Each one links to a longer writeup; where there is no
+              Projects that carry the argument. Each one links to a longer writeup; where there is no
               repository link, the reason is stated rather than left blank.
             </p>
           </SectionHeading>
