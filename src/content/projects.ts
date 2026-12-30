@@ -183,7 +183,7 @@ export const projects: Project[] = [
 
   {
     slug: 'entsoe-power-forecasting',
-    name: 'Day-Ahead Power Price Forecasting (DE-LU)',
+    name: 'Energy Market Analysis: Day-Ahead Power Price Forecasting (DE-LU)',
     tagline:
       'Hourly day-ahead electricity price forecasts for Germany and Luxembourg, tested over a full year out of sample and issued live every morning before the auction closes.',
     track: 'quant',
@@ -215,7 +215,7 @@ export const projects: Project[] = [
       'DE-LU is one of the most liquid power markets in Europe, and its large wind and solar fleet makes prices swing from negative to several hundred euros within a day. The day-ahead auction closes at 12:00 Berlin time, every day of the year, and sets the price for each hour of the next day. A forecast is only useful if it is made before that moment, so the whole project is organised around what is actually known at 12:00.',
       'An earlier version of this project reported a 61% error reduction as its headline. Rebuilding it showed that the price file mixed hourly and quarter-hourly products, that some inputs used measurements from after the auction, and that the 61% depended on forecasts published too late to use. The current version uses a clean dataset, enforces the timing rules in tests, and reports 32.8% as the result that can honestly be achieved before the auction from public data.',
       'Two findings are worth more than the headline. A ridge regression on the same inputs comes within 4% of the gradient-boosted model, so the gain comes from the information and not from the model class. And used to pick the four cheapest and four dearest hours of each day, the forecast captures 90.2% of the spread available with perfect foresight, which is what matters for storage and flexible demand.',
-      'The repository includes the dataset, a command to download it again from the source, a written report, and a dashboard showing the full test period and the daily live forecast.',
+      'The repository includes the dataset, a command to download it again from the source, a written report, and a dashboard. The dashboard shows the training and test windows, a record of every forecast day with its error and whether it called the direction of the price move, and the daily live forecast.',
     ],
   },
 
