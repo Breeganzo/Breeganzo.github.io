@@ -146,7 +146,7 @@ export const docs: Doc[] = [
     kind: 'contact',
     title: 'GitHub',
     meta: 'github.com/Breeganzo',
-    snippet: 'Source for the public projects, including Scintilla, AlphaFlow and the ENTSO-E forecasting work.',
+    snippet: 'Source for the public projects, including Scintilla, AlphaFlow and the day-ahead power price forecasting work.',
     href: profile.links.github,
     external: true,
     text: 'github source code repository repo open source',

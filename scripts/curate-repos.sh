@@ -25,8 +25,8 @@ set_repo AlphaFlow \
   "quantitative-finance alpha-research market-microstructure walk-forward-validation lightgbm shap fastapi react python algorithmic-trading"
 
 set_repo de-forecast-entsoe \
-  "Day-ahead electricity price forecasting for the DE-LU bidding zone from the ENTSO-E API — ~61% MAE reduction against a seasonal-naive baseline." \
-  "energy-markets electricity-price-forecasting time-series-forecasting entsoe lightgbm shap python quantitative-research"
+  "Day-ahead electricity price forecasting for Germany and Luxembourg (DE-LU). One year of walk-forward tests, calibrated prediction intervals and a live daily forecast." \
+  "energy-markets electricity-price-forecasting time-series-forecasting day-ahead-market conformal-prediction lightgbm shap python"
 
 set_repo AWS_LZ_AGENT \
   "An AI consultant that turns stated business, compliance and security requirements into an AWS landing-zone architecture, with diagrams and written documentation." \
