@@ -190,8 +190,8 @@ export const projects: Project[] = [
     status: 'complete',
     featured: true,
     stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'pandas', 'pytest', 'GitHub Actions'],
-    repo: 'https://github.com/Breeganzo/de-forecast-entsoe',
-    demo: 'https://breeganzo.github.io/de-forecast-entsoe/',
+    repo: 'https://github.com/Breeganzo/de-lu-power-price-forecast',
+    demo: 'https://breeganzo.github.io/de-lu-power-price-forecast/',
     highlights: [
       '34,320 hours of public market data (January 2023 to November 2026) from SMARD, the Bundesnetzagentur data platform, cross-checked against ENTSO-E Transparency Platform series before any modelling.',
       'Every model input is limited to what is known when the auction closes at 12:00 on the day before delivery. Measured load and generation are lagged by two days, and automated tests fail if any feature reads later data.',

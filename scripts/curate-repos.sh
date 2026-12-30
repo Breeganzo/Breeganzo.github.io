@@ -24,7 +24,7 @@ set_repo AlphaFlow \
   "Market-microstructure alpha research engine with a fully deterministic long-short signal, walk-forward validation and Benjamini-Hochberg correction across ~50 tickers." \
   "quantitative-finance alpha-research market-microstructure walk-forward-validation lightgbm shap fastapi react python algorithmic-trading"
 
-set_repo de-forecast-entsoe \
+set_repo de-lu-power-price-forecast \
   "Day-ahead electricity price forecasting for Germany and Luxembourg (DE-LU). One year of walk-forward tests, calibrated prediction intervals and a live daily forecast." \
   "energy-markets electricity-price-forecasting time-series-forecasting day-ahead-market conformal-prediction lightgbm shap python"
 
