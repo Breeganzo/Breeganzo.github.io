@@ -11,6 +11,44 @@ import type { Project, Track } from './types'
 
 export const projects: Project[] = [
   {
+    slug: 'entsoe-power-forecasting',
+    name: 'Energy Market Analysis: Day-Ahead Power Price Forecasting (DE-LU)',
+    tagline:
+      'Hourly day-ahead electricity price forecasts for Germany and Luxembourg, tested over a full year out of sample and issued live every morning before the auction closes.',
+    track: 'quant',
+    status: 'complete',
+    featured: true,
+    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'pandas', 'pytest', 'GitHub Actions'],
+    repo: 'https://github.com/Breeganzo/de-lu-power-price-forecast',
+    demo: 'https://breeganzo.github.io/de-lu-power-price-forecast/',
+    highlights: [
+      '34,320 hours of public market data (January 2023 to November 2026) from SMARD, the Bundesnetzagentur data platform, cross-checked against ENTSO-E Transparency Platform series before any modelling.',
+      'Every model input is limited to what is known when the auction closes at 12:00 on the day before delivery. Measured load and generation are lagged by two days, and automated tests fail if any feature reads later data.',
+      'Walk-forward test over 365 delivery days with a daily refit: mean absolute error of 29.35 €/MWh against 43.68 for the seasonal naive benchmark, a 32.8% reduction (Diebold-Mariano statistic 6.17).',
+      'Adding the system operators’ wind, solar and load forecasts cuts the error to 16.92 €/MWh. That figure is reported separately, because those forecasts are not reliably public before the auction.',
+      'Conformalized quantile regression gives 90% prediction intervals that cover 89.4% of realised prices out of sample. The uncorrected quantile band covers only 72.2%.',
+      'A scheduled job forecasts the next delivery day every morning and commits the result before the auction closes, so the live track record cannot be produced with hindsight.',
+    ],
+    table: {
+      caption: 'Out-of-sample results, 1 December 2025 to 30 November 2026 (8,760 hours)',
+      columns: ['Model', 'MAE (€/MWh)', 'Against naive'],
+      rows: [
+        ['Seasonal naive (same hour last week)', '43.68', 'baseline'],
+        ['Ridge regression, pre-auction features', '30.48', '-30.2%'],
+        ['LightGBM, pre-auction features', '29.35', '-32.8%'],
+        ['LightGBM, plus operator forecasts', '16.92', '-61.3%'],
+      ],
+      note: 'The last row uses forecasts that are published after the auction closes on the public platform. It measures the value of weather information and is not a pre-auction result.',
+    },
+    body: [
+      'DE-LU is one of the most liquid power markets in Europe, and its large wind and solar fleet makes prices swing from negative to several hundred euros within a day. The day-ahead auction closes at 12:00 Berlin time, every day of the year, and sets the price for each hour of the next day. A forecast is only useful if it is made before that moment, so the whole project is organised around what is actually known at 12:00.',
+      'An earlier version of this project reported a 61% error reduction as its headline. Rebuilding it showed that the price file mixed hourly and quarter-hourly products, that some inputs used measurements from after the auction, and that the 61% depended on forecasts published too late to use. The current version uses a clean dataset, enforces the timing rules in tests, and reports 32.8% as the result that can honestly be achieved before the auction from public data.',
+      'Two findings are worth more than the headline. A ridge regression on the same inputs comes within 4% of the gradient-boosted model, so the gain comes from the information and not from the model class. And used to pick the four cheapest and four dearest hours of each day, the forecast captures 90.2% of the spread available with perfect foresight, which is what matters for storage and flexible demand.',
+      'The repository includes the dataset, a command to download it again from the source, a written report, and a dashboard. The dashboard shows the training and test windows, a record of every forecast day with its error and whether it called the direction of the price move, and the daily live forecast. Three panels are interactive: a battery whose storage and efficiency the reader sets and which is then steered by the forecast through the test year, the price by share of wind and solar, and the hours with negative prices.',
+    ],
+  },
+
+  {
     slug: 'pipebreak',
     name: 'PIPEBREAK',
     tagline:
@@ -178,44 +216,6 @@ export const projects: Project[] = [
     body: [
       'The design principle a reviewer should check first is that the signal is deterministic. No language model touches the trading decision — it is computed from order-flow and liquidity features, ranked cross-sectionally, and traded as a long-short book. A natural-language layer exists, but it is grounded in the results after the fact rather than participating in them.',
       'The second tier is where the statistics matter. Screening many candidate signals across many tickers will always produce some that look excellent by chance, so a name only earns the high-conviction flag if its information coefficient survives Benjamini-Hochberg false-discovery-rate correction. That is a deliberately harsh gate, and most candidates do not pass it.',
-    ],
-  },
-
-  {
-    slug: 'entsoe-power-forecasting',
-    name: 'Energy Market Analysis: Day-Ahead Power Price Forecasting (DE-LU)',
-    tagline:
-      'Hourly day-ahead electricity price forecasts for Germany and Luxembourg, tested over a full year out of sample and issued live every morning before the auction closes.',
-    track: 'quant',
-    status: 'complete',
-    featured: true,
-    stack: ['Python', 'LightGBM', 'scikit-learn', 'SHAP', 'pandas', 'pytest', 'GitHub Actions'],
-    repo: 'https://github.com/Breeganzo/de-lu-power-price-forecast',
-    demo: 'https://breeganzo.github.io/de-lu-power-price-forecast/',
-    highlights: [
-      '34,320 hours of public market data (January 2023 to November 2026) from SMARD, the Bundesnetzagentur data platform, cross-checked against ENTSO-E Transparency Platform series before any modelling.',
-      'Every model input is limited to what is known when the auction closes at 12:00 on the day before delivery. Measured load and generation are lagged by two days, and automated tests fail if any feature reads later data.',
-      'Walk-forward test over 365 delivery days with a daily refit: mean absolute error of 29.35 €/MWh against 43.68 for the seasonal naive benchmark, a 32.8% reduction (Diebold-Mariano statistic 6.17).',
-      'Adding the system operators’ wind, solar and load forecasts cuts the error to 16.92 €/MWh. That figure is reported separately, because those forecasts are not reliably public before the auction.',
-      'Conformalized quantile regression gives 90% prediction intervals that cover 89.4% of realised prices out of sample. The uncorrected quantile band covers only 72.2%.',
-      'A scheduled job forecasts the next delivery day every morning and commits the result before the auction closes, so the live track record cannot be produced with hindsight.',
-    ],
-    table: {
-      caption: 'Out-of-sample results, 1 December 2025 to 30 November 2026 (8,760 hours)',
-      columns: ['Model', 'MAE (€/MWh)', 'Against naive'],
-      rows: [
-        ['Seasonal naive (same hour last week)', '43.68', 'baseline'],
-        ['Ridge regression, pre-auction features', '30.48', '-30.2%'],
-        ['LightGBM, pre-auction features', '29.35', '-32.8%'],
-        ['LightGBM, plus operator forecasts', '16.92', '-61.3%'],
-      ],
-      note: 'The last row uses forecasts that are published after the auction closes on the public platform. It measures the value of weather information and is not a pre-auction result.',
-    },
-    body: [
-      'DE-LU is one of the most liquid power markets in Europe, and its large wind and solar fleet makes prices swing from negative to several hundred euros within a day. The day-ahead auction closes at 12:00 Berlin time, every day of the year, and sets the price for each hour of the next day. A forecast is only useful if it is made before that moment, so the whole project is organised around what is actually known at 12:00.',
-      'An earlier version of this project reported a 61% error reduction as its headline. Rebuilding it showed that the price file mixed hourly and quarter-hourly products, that some inputs used measurements from after the auction, and that the 61% depended on forecasts published too late to use. The current version uses a clean dataset, enforces the timing rules in tests, and reports 32.8% as the result that can honestly be achieved before the auction from public data.',
-      'Two findings are worth more than the headline. A ridge regression on the same inputs comes within 4% of the gradient-boosted model, so the gain comes from the information and not from the model class. And used to pick the four cheapest and four dearest hours of each day, the forecast captures 90.2% of the spread available with perfect foresight, which is what matters for storage and flexible demand.',
-      'The repository includes the dataset, a command to download it again from the source, a written report, and a dashboard. The dashboard shows the training and test windows, a record of every forecast day with its error and whether it called the direction of the price move, and the daily live forecast.',
     ],
   },
 
